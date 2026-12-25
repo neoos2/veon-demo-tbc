@@ -1,0 +1,28 @@
+---
+import FutureLink from "./FutureLink.astro";
+import { PHONE_HREF, PHONE_TEXT, EMAIL, EMAIL_JOBS, ADDRESS, MAP_HREF, FACEBOOK, mailto } from "../lib";
+interface Props { onHome?: boolean; }
+const { onHome = true } = Astro.props;
+const B = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+---
+<footer class="ftr">
+  <div class="container">
+    <div class="ftr__top">
+      <a class="ftr__logo" href={onHome ? "#hero" : B} aria-label="ТехноБудЦентр — на початок сторінки">
+        <img src={`${B}img/logo.webp`} width="350" height="93" alt="ТехноБудЦентр" loading="lazy" />
+      </a>
+      <ul class="ftr__links">
+        <li><span class="label">Тел.:</span> <a href={PHONE_HREF}>{PHONE_TEXT}</a></li>
+        <li><span class="label">Замовлення й матеріали:</span> <a href={mailto(EMAIL)}>{EMAIL}</a></li>
+        <li><span class="label">Резюме:</span> <a href={mailto(EMAIL_JOBS, "Резюме")}>{EMAIL_JOBS}</a></li>
+        <li><FutureLink>Новини</FutureLink></li>
+      </ul>
+    </div>
+    <div class="ftr__bottom">
+      <p><span class="label">Офіс:</span> <a href={MAP_HREF} rel="noopener" target="_blank">{ADDRESS}<span class="visually-hidden"> (карта, нова вкладка)</span></a></p>
+      <p><a href={FACEBOOK} rel="noopener" target="_blank">Facebook<span class="visually-hidden"> (нова вкладка)</span></a></p>
+      <p>ТОВ «Техно-Буд-Центр», код ЄДРПОУ 33768346</p>
+      <p>© ТехноБудЦентр 2026</p>
+    </div>
+  </div>
+</footer>

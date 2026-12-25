@@ -1,0 +1,51 @@
+---
+import FutureLink from "./FutureLink.astro";
+import { PHONE_HREF, PHONE_TEXT, EMAIL, EMAIL_JOBS, mailto } from "../lib";
+interface Props { onHome?: boolean; }
+const { onHome = true } = Astro.props;
+const B = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const h = (id: string) => (onHome ? `#${id}` : `${B}#${id}`);
+const nav = [
+  ["works", "Роботи"],
+  ["materials", "Матеріали"],
+  ["fleet", "Техніка"],
+  ["roads", "Об'єкти"],
+  ["jobs", "Вакансії"],
+  ["contacts", "Контакти"],
+];
+---
+<header data-rec="W-R002, GA-R001" class="hdr" id="site-header">
+  <div class="container hdr__in">
+    <a class="hdr__logo" href={h("hero")} aria-label="ТехноБудЦентр — на початок сторінки">
+      <img src={`${B}img/logo.webp`} width="350" height="93" alt="ТехноБудЦентр" />
+    </a>
+    <nav class="hdr__nav" aria-label="Розділи сторінки">
+      <ul>
+        {nav.map(([id, label]) => <li><a href={h(id)}>{label}</a></li>)}
+        <li><FutureLink class="hdr__future">Новини</FutureLink></li>
+      </ul>
+    </nav>
+    <a class="hdr__phone" href={PHONE_HREF}><span class="hdr__phone-label">Тел.:</span> {PHONE_TEXT}</a>
+    <a class="hdr__call" href={PHONE_HREF} aria-label={`Зателефонувати ${PHONE_TEXT}`}>
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.6 3h3l1.6 4.4-2.2 1.5a11 11 0 0 0 6.1 6.1l1.5-2.2L21 14.4v3A2.6 2.6 0 0 1 18.4 20 15.4 15.4 0 0 1 4 5.6 2.6 2.6 0 0 1 6.6 3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+    </a>
+    <button class="hdr__burger" type="button" aria-expanded="false" aria-controls="mmenu">
+      <span class="hdr__burger-lines" aria-hidden="true"></span>
+      <span class="hdr__burger-text">Меню</span>
+    </button>
+  </div>
+  <div class="mmenu" id="mmenu" hidden>
+    <nav class="container mmenu__in" aria-label="Меню">
+      <ul class="mmenu__list">
+        {nav.map(([id, label]) => <li><a href={h(id)}>{label}</a></li>)}
+        <li><FutureLink class="mmenu__future">Новини</FutureLink></li>
+      </ul>
+      <div class="mmenu__contacts">
+        <a class="btn btn--primary btn--wide" href={PHONE_HREF}>Зателефонувати</a>
+        <p><span class="label">Тел.:</span> <a href={PHONE_HREF}>{PHONE_TEXT}</a></p>
+        <p><span class="label">Замовлення й матеріали:</span> <a href={mailto(EMAIL)}>{EMAIL}</a></p>
+        <p><span class="label">Резюме:</span> <a href={mailto(EMAIL_JOBS, "Резюме")}>{EMAIL_JOBS}</a></p>
+      </div>
+    </nav>
+  </div>
+</header>

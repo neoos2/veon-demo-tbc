@@ -1,0 +1,281 @@
+---
+import Base from "../layouts/Base.astro";
+import Section from "../components/Section.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import FutureLink from "../components/FutureLink.astro";
+import Pic from "../components/Pic.astro";
+import Arrow from "../components/Arrow.astro";
+import CrossSection from "../components/CrossSection.astro";
+import { PHONE_HREF, PHONE_TEXT, EMAIL, EMAIL_JOBS, ADDRESS, MAP_HREF, FACEBOOK, mailto } from "../lib";
+const B = import.meta.env.BASE_URL;
+
+const title = "Дорожнє будівництво й асфальтобетон — ТехноБудЦентр, Тернопіль";
+const description = "Проєктування, будівництво, ремонт і утримання доріг заходу України. Власне виробництво асфальтобетону, бітумних емульсій і бетону. Тернопіль, (0352) 43-23-06.";
+
+const works = [
+  ["Проєктування", "Проєктно-вишукувальні роботи об'єктів транспортної інфраструктури; проєктування благоустрою територій."],
+  ["Будівництво, реконструкція й ремонт доріг", "Земляні роботи; будівництво, реконструкція, ремонт доріг; благоустрій."],
+  ["Експлуатаційне утримання доріг", "Утримання доріг взимку й влітку."],
+  ["Штучні споруди", "Будівництво штучних споруд на дорогах."],
+  ["Бар'єрне огородження", "Металеве оцинковане бар'єрне огородження."],
+  ["Генпідряд", "Генеральний підряд на дорожніх об'єктах."],
+];
+
+const roads = [
+  { v: "М-09", t: "Тернопіль – Львів – Рава-Руська" },
+  { v: "М-12", t: "міжнародна автодорога" },
+  { v: "М-19", t: "міжнародна автодорога" },
+  { v: "М-06", t: "Київ – Чоп" },
+  { v: "Р-41", t: "регіональна автодорога" },
+  { v: "Н-25", t: "національна автодорога" },
+];
+const streets = ["вул. Клінічна", "вул. Руська", "просп. Злуки", "вул. Бандери", "вул. Шашкевича", "вул. Промислова", "вул. Микулинецька", "дамба Тернопільського ставу"];
+const regions = ["Тернопільщина", "Львівщина", "Івано-Франківщина", "Буковина", "Закарпаття", "Хмельниччина", "Рівненщина", "Житомирщина"];
+
+const ld = {
+  "@context": "https://schema.org",
+  "@type": ["Organization", "LocalBusiness"],
+  name: "ТехноБудЦентр",
+  legalName: "ТОВ «Техно-Буд-Центр»",
+  telephone: "+380352432306",
+  email: EMAIL,
+  address: { "@type": "PostalAddress", streetAddress: "вул. Шептицького, 4", addressLocality: "Тернопіль", addressCountry: "UA" },
+  areaServed: regions,
+  sameAs: [FACEBOOK],
+};
+---
+<Base lang="uk" title={title} description={description}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
+  <Header slot="header" onHome={true} />
+
+  <Section id="hero" class="hero" rec="W-R001, W-R101, W-R102, GA-R003, SE-R001, SE-R002">
+    <div class="container hero__grid">
+      <div class="hero__text">
+        <h1>Будуємо дороги заходу України на власному асфальтобетоні</h1>
+        <p class="hero__lead">ТОВ «Техно-Буд-Центр», Тернопіль. Проєктуємо, будуємо, ремонтуємо й утримуємо дороги; самі виробляємо асфальтобетон, бітумні емульсії й бетон і перевіряємо їх у власній сертифікованій лабораторії.</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href={PHONE_HREF}>Зателефонувати <Arrow /></a>
+          <p class="hero__tel"><span class="label">Тел.:</span> <a href={PHONE_HREF}>{PHONE_TEXT}</a></p>
+        </div>
+      </div>
+      <nav class="hero__fork" aria-label="Швидкий перехід">
+        <ul class="rows">
+          <li><a class="row" href="#works"><span>Замовникам робіт</span> <Arrow /></a></li>
+          <li><a class="row" href="#materials"><span>Купити асфальт, емульсію, бетон</span> <Arrow /></a></li>
+          <li><a class="row" href="#jobs"><span>Вакансії</span> <Arrow /></a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="hero__photo">
+      <Pic class="hero__pic" name="hero-wide" widths={[960, 1440, 1920]} w={1920} h={720} eager
+        sizes="100vw" alt="Коток на краю свіжого шару асфальтобетону"
+        mobile={{ name: "hero-m", widths: [600, 800], w: 800, h: 600 }} />
+    </div>
+  </Section>
+
+  <Section id="works" class="works" rec="W-R003, SE-R005">
+    <div class="container works__grid">
+      <div class="works__main">
+        <h2>Що робимо</h2>
+        <p class="lead">Повний цикл: від проєкту до утримання доріг взимку й влітку.</p>
+        <ol class="worklist">
+          {works.map(([name, text]) => (
+            <li><h3>{name}</h3><p>{text}</p></li>
+          ))}
+        </ol>
+        <p class="more"><FutureLink>Усі напрямки</FutureLink></p>
+      </div>
+      <div class="works__aside">
+        <Pic class="works__pic" name="works" widths={[480, 640, 960]} w={960} h={1200}
+          sizes="(min-width: 1024px) 33vw, 100vw" alt="Бригада компанії біля асфальтоукладача на трасі" />
+      </div>
+    </div>
+  </Section>
+
+  <Section id="tech" class="tech">
+    <div class="container">
+      <div class="tech__grid">
+        <div class="tech__head">
+          <h2>Технології</h2>
+          <p class="lead">Ремонтуємо й відновлюємо покриття власною технікою.</p>
+        </div>
+        <figure class="tech__big">
+          <Pic name="tech-wr240" widths={[800, 1200, 1600]} w={1600} h={900}
+            sizes="(min-width: 1024px) 66vw, 100vw" alt="Ресайклер Wirtgen WR 240 на ремонті міської вулиці" />
+          <figcaption><h3>Холодний ресайклінг</h3><p>Для холодного ресайклінгу працює ресайклер Wirtgen WR 240.</p></figcaption>
+        </figure>
+        <figure class="tech__small">
+          <Pic name="tech-yam" widths={[480, 640, 960]} w={960} h={720}
+            sizes="(min-width: 1024px) 30vw, 100vw" alt="Машина для ямкового ремонту і робітник на вулиці" />
+          <figcaption><h3>Ямковий ремонт</h3><p>Струменево-ін'єкційним методом.</p></figcaption>
+        </figure>
+        <figure class="tech__small">
+          <Pic name="tech-holod" widths={[480, 640, 960]} w={960} h={720}
+            sizes="(min-width: 1024px) 30vw, 100vw" alt="Дорожня фреза вантажить зрізаний асфальт у самоскид" />
+          <figcaption><h3>Холодне фрезерування</h3><p>Зняття старого покриття фрезою.</p></figcaption>
+        </figure>
+        <figure class="tech__small">
+          <Pic name="tech-pov" widths={[480, 640, 960]} w={960} h={720}
+            sizes="(min-width: 1024px) 30vw, 100vw" alt="Ділянка траси з новою розміткою" />
+          <figcaption><h3>Поверхнева обробка</h3><p>Обробка поверхні дорожнього покриття.</p></figcaption>
+        </figure>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="materials" class="materials" rec="GA-R002">
+    <div class="container">
+      <div class="materials__head">
+        <h2>Продукція власного виробництва</h2>
+        <p class="lead">Оберіть шар дороги, щоб запитати ціну на продукт.</p>
+      </div>
+      <CrossSection />
+    </div>
+  </Section>
+
+  <Section id="fleet" class="fleet" rec="W-R107">
+    <div class="container">
+      <h2>Техніка, заводи й лабораторія</h2>
+      <div class="fleet__facts">
+        <p class="fact"><span class="fact__big">понад&nbsp;200</span> <span class="fact__text">одиниць техніки</span> <span class="fact__src">за даними компанії</span></p>
+        <p class="fact"><span class="fact__big">4 заводи</span> <span class="fact__text">асфальтні, загальна потужність 630&nbsp;т/год</span> <span class="fact__src">за даними компанії</span></p>
+      </div>
+      <figure class="fleet__wide">
+        <Pic name="fleet-zavod" widths={[960, 1440, 1920]} w={1920} h={823} sizes="(min-width: 1320px) 1320px, 100vw"
+          alt="Асфальтобетонний завод компанії" />
+        <figcaption>Асфальтобетонний завод</figcaption>
+      </figure>
+      <div class="fleet__info">
+        <div>
+          <h3>Парк техніки</h3>
+          <p>DYNAPAC, BOMAG, HAMM, WIRTGEN, CAT, JCB, MERCEDES, FORD, MAN та інші.</p>
+        </div>
+        <div>
+          <h3>Лабораторія</h3>
+          <p>Сертифікована лабораторія контролює якість на всіх етапах виробництва і робіт.</p>
+        </div>
+      </div>
+      <figure class="fleet__wide">
+        <Pic name="fleet-teh" widths={[960, 1440, 1920]} w={1920} h={669} sizes="(min-width: 1320px) 1320px, 100vw"
+          alt="Самоскиди й навантажувач компанії на виробничому майданчику"
+          mobile={{ name: "fleet-teh-m", widths: [600, 800], w: 800, h: 600 }} />
+        <figcaption>Самоскиди з логотипом компанії на майданчику</figcaption>
+      </figure>
+      <p class="more"><FutureLink>Техніка й виробництво</FutureLink></p>
+    </div>
+  </Section>
+
+  <div class="seam" data-reveal aria-hidden="true"></div>
+
+  <Section id="roads" class="roads light" rec="W-R109">
+    <div class="container">
+      <div class="roads__head">
+        <h2>Дороги й об'єкти</h2>
+        <p class="caption">З архіву новин компанії, 2017–2019</p>
+      </div>
+      <ul class="roadlist">
+        {roads.map((r) => (
+          <li>
+            <span class="roadlist__n" data-v={r.v} aria-hidden="true"></span>
+            <span class="visually-hidden">Дорога {r.v},</span>
+            <span class="roadlist__t">{r.t}</span>
+          </li>
+        ))}
+      </ul>
+      <div class="roads__grid">
+        <div>
+          <h3>Вулиці Тернополя</h3>
+          <ul class="plain">{streets.map((s) => <li>{s}</li>)}</ul>
+        </div>
+        <div>
+          <h3>Також в архіві</h3>
+          <ul class="plain">
+            <li>Закарпаття, м. Мукачево</li>
+            <li>Хмельниччина</li>
+            <li>Перший у Тернопільській області поточний ремонт із ЩМА, 2017 рік</li>
+            <li>Проєкт GO Highway</li>
+          </ul>
+          <h3>Де працюємо</h3>
+          <ul class="regions">{regions.map((s) => <li>{s}</li>)}</ul>
+        </div>
+        <figure class="roads__pic">
+          <Pic name="roads-street" widths={[480, 660]} w={660} h={440} sizes="(min-width: 1024px) 30vw, 100vw"
+            alt="Самоскид MAN вивантажує асфальт в укладач на міській вулиці" />
+        </figure>
+      </div>
+      <p class="more"><FutureLink>Усі об'єкти</FutureLink></p>
+    </div>
+  </Section>
+
+  <Section id="company" class="company light">
+    <div class="container company__grid">
+      <div>
+        <h2>Реквізити</h2>
+        <dl class="req">
+          <div><dt>Юридична назва</dt><dd>ТОВ «Техно-Буд-Центр»</dd></div>
+          <div><dt>Код ЄДРПОУ</dt><dd><span class="req__copy">33768346</span></dd></div>
+          <div><dt>На ринку</dt><dd>з 2005 року <span class="req__src">(за даними компанії)</span></dd></div>
+          <div><dt>Документ для будівельної діяльності</dt><dd>№13-Л, виданий Державною архітектурно-будівельною інспекцією України четвертого квітня 2016 року</dd></div>
+          <div><dt>Офіс</dt><dd>{ADDRESS}</dd></div>
+          <div><dt>Документи</dt><dd>Антикорупційна програма <FutureLink class="req__fl">Документи</FutureLink></dd></div>
+        </dl>
+        <p class="more"><FutureLink>Про компанію</FutureLink></p>
+      </div>
+      <figure class="company__pic">
+        <Pic name="company-dynapac" widths={[480, 660]} w={660} h={440} sizes="(min-width: 1024px) 38vw, 100vw"
+          alt="Оператор асфальтоукладача DYNAPAC з логотипом компанії" />
+      </figure>
+    </div>
+  </Section>
+
+  <Section id="jobs" class="jobs light" rec="W-R004, MA-R007">
+    <div class="container jobs__grid">
+      <div class="jobs__pic">
+        <Pic name="jobs" widths={[640, 960, 1350]} w={1350} h={900} sizes="(min-width: 1024px) 55vw, 100vw"
+          alt="Дорожні робітники компанії в помаранчевій формі біля укладача" />
+      </div>
+      <div class="jobs__text">
+        <h2>Робота в компанії</h2>
+        <p>Надішліть резюме на e-mail:</p>
+        <p class="jobs__mail"><a href={mailto(EMAIL_JOBS, "Резюме")}>{EMAIL_JOBS}</a></p>
+        <p>Про відкриті вакансії запитайте за телефоном.</p>
+        <p class="jobs__tel"><span class="label">Тел.:</span> <a href={PHONE_HREF}>{PHONE_TEXT}</a></p>
+        <p class="more"><FutureLink>Вакансії — повний список</FutureLink></p>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="contacts" class="contacts light" rec="W-R002, GA-R001, SE-R004, S-R008">
+    <div class="container">
+      <h2>Контакти</h2>
+      <div class="contacts__cols">
+        <div>
+          <h3>Замовлення робіт</h3>
+          <p><span class="label">Тел.:</span> <a href={PHONE_HREF}>{PHONE_TEXT}</a></p>
+          <p><span class="label">E-mail:</span> <a href={mailto(EMAIL)}>{EMAIL}</a></p>
+        </div>
+        <div>
+          <h3>Матеріали</h3>
+          <p><span class="label">Запит ціни:</span> <a href={mailto(EMAIL, "Запит ціни")}>{EMAIL}</a></p>
+          <p class="contacts__note">Напишіть, який продукт і обсяг потрібні.</p>
+        </div>
+        <div>
+          <h3>Резюме</h3>
+          <p><span class="label">E-mail:</span> <a href={mailto(EMAIL_JOBS, "Резюме")}>{EMAIL_JOBS}</a></p>
+        </div>
+      </div>
+      <div class="contacts__addr">
+        <p class="contacts__big"><a href={MAP_HREF} rel="noopener" target="_blank" aria-label={`${ADDRESS}, карта, нова вкладка`}>{ADDRESS}</a></p>
+        <p><a class="row row--inline" href={FACEBOOK} rel="noopener" target="_blank"><span>Facebook</span> <Arrow /><span class="visually-hidden"> (нова вкладка)</span></a></p>
+      </div>
+    </div>
+  </Section>
+
+  <div class="dock" data-dock>
+    <a class="btn btn--primary" href={PHONE_HREF}>Зателефонувати</a>
+    <a class="btn btn--ghost" href={mailto(EMAIL)}>Написати</a>
+  </div>
+
+  <Footer slot="footer" onHome={true} />
+</Base>

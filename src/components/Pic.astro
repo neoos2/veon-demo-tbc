@@ -1,0 +1,20 @@
+---
+// Client photo: local WebP in several widths (public/img/<name>-<w>.webp), optional art-directed source for phones.
+interface Mobile { name: string; widths: number[]; w: number; h: number; media?: string; }
+interface Props {
+  name: string; widths: number[]; w: number; h: number; alt: string; sizes: string;
+  eager?: boolean; class?: string; mobile?: Mobile;
+}
+const { name, widths, w, h, alt, sizes, eager = false, class: cls, mobile } = Astro.props;
+const B = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const set = (n: string, ws: number[]) => ws.map((x) => `${B}img/${n}-${x}.webp ${x}w`).join(", ");
+const fallback = `${B}img/${name}-${widths[Math.min(1, widths.length - 1)]}.webp`;
+---
+<picture class={cls}>
+  {mobile && (
+    <source media={mobile.media ?? "(max-width: 767px)"} type="image/webp" srcset={set(mobile.name, mobile.widths)} sizes="100vw" width={mobile.w} height={mobile.h} />
+  )}
+  <source type="image/webp" srcset={set(name, widths)} sizes={sizes} />
+  <img src={fallback} width={w} height={h} alt={alt} decoding="async"
+    loading={eager ? "eager" : "lazy"} fetchpriority={eager ? "high" : "auto"} />
+</picture>

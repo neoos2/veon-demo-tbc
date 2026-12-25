@@ -1,0 +1,39 @@
+---
+// Signature: the road in section. Every layer is a product button; the chosen one opens its panel.
+// Desktop: layers on the left, panel on the right. Phone: accordion. Without scripts: all panels open under their layer.
+import FutureLink from "./FutureLink.astro";
+import Arrow from "./Arrow.astro";
+import { PHONE_HREF, PHONE_TEXT, EMAIL, mailto } from "../lib";
+const layers = [
+  { id: "asphalt", name: "Асфальтобетонні суміші", text: "Асфальтобетонні суміші всіх типів і марок.", subject: "асфальтобетонні суміші" },
+  { id: "bitumen", name: "Модифікований бітум", text: "Модифікований бітум власного виробництва.", subject: "модифікований бітум" },
+  { id: "emulsion", name: "Бітумні емульсії", text: "Швидкорозпадні та повільнорозпадні бітумні емульсії з різним вмістом бітуму.", subject: "бітумні емульсії" },
+  { id: "kerb", name: "Бортовий камінь", text: "Бортовий камінь власного виробництва.", subject: "бортовий камінь" },
+  { id: "concrete", name: "Бетонні суміші", text: "Готові бетонні суміші всіх марок.", subject: "бетонні суміші" },
+  { id: "mortar", name: "Бетонний розчин", text: "Бетонний розчин власного виробництва.", subject: "бетонний розчин" },
+];
+---
+<div class="xs" data-xs>
+  {layers.map((l, i) => (
+    <>
+      <h3 class:list={["xs__layer", `xs__layer--${l.id}`]}>
+        <button type="button" class="xs__btn" id={`xs-b-${l.id}`} aria-expanded={i === 0 ? "true" : "false"} aria-controls={`xs-p-${l.id}`}>
+          <span class="xs__name">{l.name}</span>
+          <span class="xs__mark" aria-hidden="true"></span>
+          <span class="xs__ind" aria-hidden="true"></span>
+        </button>
+      </h3>
+      <div class:list={["xs__panel", { "is-open": i === 0 }]} id={`xs-p-${l.id}`} role="region" aria-labelledby={`xs-b-${l.id}`}>
+        <p class="xs__ptitle">{l.name}</p>
+        <p class="xs__text">{l.text}</p>
+        <p class="xs__note">Ціну й умови уточнюйте за телефоном або e-mail.</p>
+        <div class="xs__actions">
+          <a class="btn btn--primary" href={mailto(EMAIL, `Запит ціни: ${l.subject}`)}>Запитати ціну <Arrow /></a>
+          <p class="xs__tel"><span class="label">Тел.:</span> <a href={PHONE_HREF}>{PHONE_TEXT}</a></p>
+        </div>
+        <p class="xs__more"><FutureLink>Сторінка продукту</FutureLink></p>
+      </div>
+    </>
+  ))}
+</div>
+<p class="xs__caption">Схема умовна: шари показують продукцію власного виробництва, а не конструкцію конкретної дороги.</p>

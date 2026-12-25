@@ -1,0 +1,17 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+const B = import.meta.env.BASE_URL;
+---
+<Base lang="uk" title="Сторінку не знайдено — ТехноБудЦентр" description="Такої сторінки немає. Перейдіть на головну ТехноБудЦентр.">
+  <Header slot="header" onHome={false} />
+  <section class="nf">
+    <div class="container">
+      <h1>Сторінку не знайдено</h1>
+      <p class="lead">Можливо, адресу змінено. Почніть з головної.</p>
+      <p class="more"><a class="btn btn--primary" href={B}>На головну</a></p>
+    </div>
+  </section>
+  <Footer slot="footer" onHome={false} />
+</Base>
